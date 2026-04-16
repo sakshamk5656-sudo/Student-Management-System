@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - EduPortal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-graduation-cap" style="font-size: 24px; color: var(--accent-color);"></i>
+                <h2>EduPortal</h2>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-target="dashboard-section">
+                        <i class="fas fa-chart-pie"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-target="students-section">
+                        <i class="fas fa-users"></i> Students
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-target="marks-section">
+                        <i class="fas fa-star"></i> Marks
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-target="attendance-section">
+                        <i class="fas fa-calendar-check"></i> Attendance
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-target="files-section">
+                        <i class="fas fa-file-upload"></i> Upload Files
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-target="announcements-section">
+                        <i class="fas fa-bullhorn"></i> Announcements
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <h2 class="topbar-title" id="page-title">Dashboard</h2>
+                <div class="user-profile">
+                    <div class="user-info" style="text-align: right;">
+                        <div class="name">Administrator</div>
+                        <div class="role">Teacher</div>
+                    </div>
+                    <div class="user-avatar">
+                        T
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                
+                <!-- Dashboard Section -->
+                <section id="dashboard-section" class="section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon primary"><i class="fas fa-users"></i></div>
+                            <div class="stat-details">
+                                <h3 id="stat-total-students">0</h3>
+                                <p>Total Students</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon success"><i class="fas fa-check-circle"></i></div>
+                            <div class="stat-details">
+                                <h3 id="stat-passing-count">0</h3>
+                                <p>Students Passing (>60%)</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon warning"><i class="fas fa-percentage"></i></div>
+                            <div class="stat-details">
+                                <h3 id="stat-avg-attendance">0%</h3>
+                                <p>Average Attendance</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Students Section -->
+                <section id="students-section" class="section">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="search-container">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="search-students" placeholder="Search by name or roll number...">
+                            </div>
+                            <button class="btn btn-add" id="btn-add-student">
+                                <i class="fas fa-plus"></i> Add Student
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table id="students-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Roll Number</th>
+                                            <th>Name</th>
+                                            <th>Course</th>
+                                            <th>Batch</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Populated via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Marks Section -->
+                <section id="marks-section" class="section">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Student Marks</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table id="marks-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Roll Number</th>
+                                            <th>Java</th>
+                                            <th>Maths</th>
+                                            <th>Physics</th>
+                                            <th>English</th>
+                                            <th>Data Structures</th>
+                                            <th>Total (%)</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Populated via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Attendance Section -->
+                <section id="attendance-section" class="section">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Student Attendance (%)</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table id="attendance-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Roll Number</th>
+                                            <th>Java</th>
+                                            <th>Maths</th>
+                                            <th>Physics</th>
+                                            <th>English</th>
+                                            <th>Data Structures</th>
+                                            <th>Overall</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Populated via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Files Section -->
+                <section id="files-section" class="section">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Upload Study Material</div>
+                        </div>
+                        <div class="card-body">
+                            <form id="upload-file-form" class="form-grid">
+                                <div class="form-group">
+                                    <label>Subject</label>
+                                    <input type="text" id="file-subject" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>File Description</label>
+                                    <input type="text" id="file-desc" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Select File</label>
+                                    <input type="file" id="file-input" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <button type="submit" class="btn btn-add"><i class="fas fa-upload"></i> Upload</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Uploaded Files</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="file-grid" id="uploaded-files-grid">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Announcements Section -->
+                <section id="announcements-section" class="section">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Post Announcement</div>
+                        </div>
+                        <div class="card-body">
+                            <form id="post-announcement-form" class="form-grid">
+                                <div class="form-group">
+                                    <label>Title</label>
+                                    <input type="text" id="ann-title" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Type</label>
+                                    <select id="ann-type" required>
+                                        <option value="info">General Info</option>
+                                        <option value="exam">Exam</option>
+                                        <option value="holiday">Holiday</option>
+                                        <option value="urgent">Urgent</option>
+                                    </select>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Message Body</label>
+                                    <textarea id="ann-body" rows="4" required></textarea>
+                                </div>
+                                <div class="form-group full-width">
+                                    <button type="submit" class="btn btn-add"><i class="fas fa-paper-plane"></i> Post Announcement</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Recent Announcements</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="announcement-list" id="teacher-ann-list">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Student Modal (Add/Edit) -->
+    <div class="modal-overlay" id="student-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title" id="student-modal-title">Student Details</div>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="student-form" class="form-grid">
+                    <input type="hidden" id="stud-id">
+                    <div class="form-group">
+                        <label>Roll Number</label>
+                        <input type="text" id="stud-roll" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" id="stud-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" id="stud-age" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Course</label>
+                        <input type="text" id="stud-course" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="stud-email">
+                    </div>
+                    <div class="form-group">
+                        <label>Batch</label>
+                        <input type="text" id="stud-batch">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="text" id="stud-pass" placeholder="(Leave blank to keep current)">
+                    </div>
+                    <div class="form-group full-width" style="text-align: right;">
+                        <button type="submit" class="btn btn-add">Save Student</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Marks/Attendance Modal -->
+    <div class="modal-overlay" id="records-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title" id="records-modal-title">Edit Records</div>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="records-form" class="form-grid">
+                    <input type="hidden" id="rec-roll">
+                    <input type="hidden" id="rec-type">
+                    <div class="form-group">
+                        <label>Java</label>
+                        <input type="number" id="rec-java" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Maths</label>
+                        <input type="number" id="rec-maths" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Physics</label>
+                        <input type="number" id="rec-physics" required>
+                    </div>
+                    <div class="form-group">
+                        <label>English</label>
+                        <input type="number" id="rec-english" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Data Structures</label>
+                        <input type="number" id="rec-ds" required>
+                    </div>
+                    <div class="form-group full-width" style="text-align: right;">
+                        <button type="submit" class="btn btn-add">Save Records</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="teacher.js"></script>
+</body>
+</html>

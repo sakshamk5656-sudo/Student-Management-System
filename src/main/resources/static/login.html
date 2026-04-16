@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPortal - Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>EduPortal</h1>
+                <p>Student Management System</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-tab="student">Student</div>
+                <div class="auth-tab" data-tab="teacher">Teacher</div>
+            </div>
+
+            <div class="auth-form-container">
+                <div id="error-message" class="error-msg">Invalid credentials. Please try again.</div>
+
+                <!-- Student Login Form -->
+                <form id="student-form" class="auth-form active">
+                    <div class="form-group">
+                        <label for="student-roll">Roll Number</label>
+                        <input type="text" id="student-roll" placeholder="e.g. S25CSEU0638" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-pass">Password</label>
+                        <input type="password" id="student-pass" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Login as Student</button>
+                </form>
+
+                <!-- Teacher Login Form -->
+                <form id="teacher-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="teacher-user">Username</label>
+                        <input type="text" id="teacher-user" placeholder="Enter username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="teacher-pass">Password</label>
+                        <input type="password" id="teacher-pass" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Login as Teacher</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

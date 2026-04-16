@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - EduPortal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-graduation-cap" style="font-size: 24px; color: var(--accent-color);"></i>
+                <h2>EduPortal</h2>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-target="dashboard-section">
+                        <i class="fas fa-user-graduate"></i> Profile
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-target="marks-section">
+                        <i class="fas fa-star"></i> My Marks
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-target="attendance-section">
+                        <i class="fas fa-calendar-check"></i> My Attendance
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-target="files-section">
+                        <i class="fas fa-book-reader"></i> Study Material
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-target="announcements-section">
+                        <i class="fas fa-bullhorn"></i> Announcements
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <h2 class="topbar-title" id="page-title">Profile</h2>
+                <div class="user-profile">
+                    <div class="user-info" style="text-align: right;">
+                        <div class="name" id="topbar-name">Student Name</div>
+                        <div class="role" id="topbar-roll">Roll No</div>
+                    </div>
+                    <div class="user-avatar" id="topbar-avatar">
+                        S
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                
+                <!-- Dashboard / Profile Section -->
+                <section id="dashboard-section" class="section active">
+                    
+                    <div class="profile-card">
+                        <div class="profile-avatar" id="main-avatar">S</div>
+                        <div class="profile-details">
+                            <div class="profile-name" id="profile-name">Student Name</div>
+                            <div class="profile-roll" id="profile-roll-course">Roll No | Course</div>
+                            
+                            <div class="profile-stats">
+                                <div class="p-stat">
+                                    <span>Avg Marks</span>
+                                    <strong id="profile-avg-marks">0%</strong>
+                                </div>
+                                <div class="p-stat">
+                                    <span>Attendance</span>
+                                    <strong id="profile-avg-att">0%</strong>
+                                </div>
+                                <div class="p-stat">
+                                    <span>Grade</span>
+                                    <strong id="profile-grade">N/A</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Quick Status Overview</div>
+                            </div>
+                            <div class="card-body">
+                                <p style="color: var(--text-secondary); margin-bottom: 20px;">Use the sidebar navigation to view detailed breakdowns of your academic progress.</p>
+                                <div style="display: flex; flex-direction: column; gap: 15px;">
+                                    <a href="#" class="btn btn-primary-outline" onclick="document.querySelector('[data-target=marks-section]').click();">View Marks Report</a>
+                                    <a href="#" class="btn btn-primary-outline" onclick="document.querySelector('[data-target=attendance-section]').click();">View Attendance Report</a>
+                                    <a href="#" class="btn btn-primary-outline" onclick="document.querySelector('[data-target=files-section]').click();">Browse Study Material</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Marks Section -->
+                <section id="marks-section" class="section">
+                    <div class="card" style="max-width: 800px;">
+                        <div class="card-header">
+                            <div class="card-title">Subject-wise Marks Analysis</div>
+                        </div>
+                        <div class="card-body" id="marks-container">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Attendance Section -->
+                <section id="attendance-section" class="section">
+                    <div class="card" style="max-width: 800px;">
+                        <div class="card-header">
+                            <div class="card-title">Subject-wise Attendance</div>
+                        </div>
+                        <div class="card-body" id="attendance-container">
+                             <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Files Section -->
+                <section id="files-section" class="section">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Study Material</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="file-grid" id="student-files-grid">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Announcements Section -->
+                <section id="announcements-section" class="section">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Announcements</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="announcement-list" id="student-ann-list">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="student.js"></script>
+</body>
+</html>
